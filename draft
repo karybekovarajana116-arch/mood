@@ -1,0 +1,67 @@
+contacts = {}
+
+while True:
+    print('\n   Список контактов    ')
+    print('1. Добавить контакт')
+    print('2. Показать все контакты')
+    print('3. Искать контакт')
+    print('4. Изменить номер контакта')
+    print('5. Удалить контакт')
+    print('6. Выйти')
+
+    choice = input('Выберите действие: ')
+
+    if choice == '1':
+        name = input('Введите имя: ')
+        phone = input('Введите номер телефона: ')
+
+        if phone.isdigit() and len(phone) == 9:
+            contacts[name] = phone
+            print(f'Контакт {name} добавлен.')
+        else:
+            print('Ошибка! Попробуйте снова.')
+
+
+    elif choice == "2":
+        if contacts:
+            print('\nСписок контактов: ')
+            for name, phone in contacts.items():
+                print(f'{name}: {phone}')
+        else:
+            print('Список контактов пуст.')
+
+    elif choice == "3":
+        name = input('Введите имя для поиска: ')
+        if name in contacts:
+            print(f"Контакт '{name}': {contacts[name]}")
+        else:
+            print(f'Контакт: {name} не найден')
+
+    elif choice == "4":
+        name = input('Введите имя контакта для изменения: ')
+
+        if name in contacts:
+            new_phone = input('Введите новый номер телефона: ')
+
+            if new_phone.isdigit() and len(new_phone) == 9:
+                contacts[ name ] = new_phone
+                print(f"Контакт '{name}' изменен на номер {new_phone}.")
+            else:
+                print('Ошибка! Попробуйте снова.')
+
+        else:
+            print(f'Контакт {name} не найден.')
+
+    elif choice == "5":
+        name = input('Введите имя контакта для удаление: ')
+        if name in contacts:
+            del(contacts[name])
+            print(f"Контакт '{name}' успешно удален.")
+        else:
+            print(f"Контакт '{name}' не найден.")
+
+    elif choice == "6":
+        print('Программа завершена.')
+        break
+    else:
+        print('Неверный выбор. Попробуйте снова!')
